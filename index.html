@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đi Lên Từ Hai Bàn Tay Trắng - Thi Đấu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f8faf9;
+            --bg-card: #ffffff;
+            --accent: #f59e0b;
+            --accent-hover: #fbbf24;
+            --accent-light: rgba(251, 191, 36, 0.12);
+            --accent-gradient: linear-gradient(135deg, #fbbf24, #f59e0b);
+            --text: #1a1f16;
+            --text-secondary: #5a6b52;
+            --text-dim: #8a9a82;
+            --success: #22c55e;
+            --success-light: rgba(34, 197, 94, 0.1);
+            --danger: #ef4444;
+            --danger-light: rgba(239, 68, 68, 0.1);
+            --purple: #8b5cf6;
+            --purple-light: rgba(139, 92, 246, 0.1);
+            --border: #e2e8df;
+            --border-light: #f0f4ef;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-xl: 0 16px 40px rgba(0,0,0,0.1);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8faf9;
+            color: #1a1f16;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== BACKGROUND ===== */
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding: 24px 0 20px;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f5f5f5;
+            color: #666;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .header h1 {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0d2818;
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(139, 168, 154, 0.1);
+            color: #8ba89a;
+            border: 1px solid rgba(139, 168, 154, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 168, 154, 0.15);
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== STATS DISPLAY ===== */
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .stats-display {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-item {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            padding: 16px 20px;
+        }
+
+        .stat-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-value-text {
+            font-size: 0.9rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-progress-track {
+            width: 100%;
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .stat-progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+
+        .stat-item.env .stat-progress-fill {
+            background: linear-gradient(90deg, #4ade80, #22c55e);
+        }
+
+        .stat-item.soc .stat-progress-fill {
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+        }
+
+        .stat-item.money .stat-progress-fill {
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #666;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* ===== SCENARIO ===== */
+        .scenario-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .scenario-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .scenario-year {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .scenario-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .scenario-desc {
+            color: #666;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        .chain-warning {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #ef4444;
+            font-weight: 500;
+        }
+
+        /* ===== CHOICES ===== */
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 550px) {
+            .choices-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .choice-btn {
+            display: flex;
+            flex-direction: column;
+            padding: 18px 20px;
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            font-family: inherit;
+            min-height: 90px;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .choice-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .choice-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .choice-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .choice-desc {
+            font-size: 0.8rem;
+            color: #888;
+            flex: 1;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #ffffff;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        .modal-icon.positive { background: #f0fdf4; }
+        .modal-icon.negative { background: #fef2f2; }
+        .modal-icon.neutral { background: #fffbeb; }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .modal-choice-name {
+            font-size: 0.95rem;
+            color: #f59e0b;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .modal-stat {
+            padding: 14px 10px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .modal-stat.positive { background: #f0fdf4; }
+        .modal-stat.negative { background: #fef2f2; }
+        .modal-stat.neutral { background: #fafafa; }
+
+        .modal-stat-icon {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .modal-stat-label {
+            font-size: 0.6rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .modal-stat-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .modal-stat.positive .modal-stat-value { color: #22c55e; }
+        .modal-stat.negative .modal-stat-value { color: #ef4444; }
+        .modal-stat.neutral .modal-stat-value { color: #f59e0b; }
+
+        /* ===== START SCREEN ===== */
+        .start-screen {
+            text-align: center;
+            padding: 48px 24px;
+            background: #0d2818;
+            border-radius: var(--radius-xl);
+            margin-bottom: 24px;
+            border: 1px solid rgba(139, 168, 154, 0.2);
+        }
+
+        .start-logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .start-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .start-desc {
+            color: #8ba89a;
+            max-width: 420px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #8ba89a;
+            font-size: 0.85rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            max-width: 340px;
+            padding: 14px 18px;
+            background: rgba(139, 168, 154, 0.1);
+            border: 2px solid rgba(139, 168, 154, 0.2);
+            border-radius: var(--radius-lg);
+            font-family: inherit;
+            font-size: 0.95rem;
+            text-align: center;
+            color: #fff;
+            transition: var(--transition);
+        }
+
+        .input-group input::placeholder {
+            color: #5a7a6a;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            background: rgba(139, 168, 154, 0.15);
+        }
+
+        /* ===== WAITING SCREEN ===== */
+        .waiting-screen {
+            text-align: center;
+            padding: 80px 24px;
+            background: #0d2818;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(139, 168, 154, 0.2);
+        }
+
+        .waiting-icon {
+            font-size: 4rem;
+            margin-bottom: 24px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.8; }
+        }
+
+        .waiting-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .waiting-desc {
+            color: #8ba89a;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+        }
+
+        .waiting-team {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ===== END SCREEN ===== */
+        .end-screen {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .end-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fbbf24;
+            margin-bottom: 24px;
+        }
+
+        .end-card {
+            background: #0d2818;
+            border: 1px solid rgba(139, 168, 154, 0.2);
+            padding: 32px;
+            border-radius: var(--radius-xl);
+            margin-bottom: 20px;
+        }
+
+        .end-team-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .end-capital {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .end-change {
+            font-size: 0.9rem;
+            color: #8ba89a;
+            margin-bottom: 18px;
+        }
+
+        .end-rank {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .end-rank.emperor { background: linear-gradient(135deg, #fbbf24, #ef4444); }
+        .end-rank.success { background: linear-gradient(135deg, #22c55e, #10b981); }
+        .end-rank.normal { background: #4b5563; }
+        .end-rank.fail { background: #6b7280; }
+
+        .history-section {
+            background: #0d2818;
+            border: 1px solid rgba(139, 168, 154, 0.2);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .history-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+
+        .history-list {
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: rgba(139, 168, 154, 0.05);
+            border-radius: var(--radius);
+            margin-bottom: 6px;
+        }
+
+        .history-year {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fbbf24;
+            min-width: 48px;
+        }
+
+        .history-choice {
+            flex: 1;
+            font-size: 0.8rem;
+            color: #8ba89a;
+        }
+
+        .history-money {
+            font-size: 0.8rem;
+            font-weight: 700;
+            min-width: 95px;
+            text-align: right;
+        }
+
+        .history-money.positive { color: #4ade80; }
+        .history-money.negative { color: #f87171; }
+
+        .end-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== PLAYER PANEL ===== */
+        .player-panel { display: block; }
+        .player-panel:not(.active) { display: none; }
+
+        .card {
+            background: #0d2818;
+            border: 1px solid rgba(139, 168, 154, 0.2);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(139, 168, 154, 0.15);
+        }
+
+        .card-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-accent { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+        .badge-success { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+        .badge-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+        /* ===== HOST STATS ===== */
+        .host-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .host-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .host-stat-card {
+            background: rgba(139, 168, 154, 0.08);
+            padding: 12px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .host-stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+
+        .host-stat-label {
+            font-size: 0.65rem;
+            color: #8ba89a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== HOST BUTTONS ===== */
+        .host-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .host-buttons .btn {
+            flex: 1;
+            min-width: 90px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== TEAM LIST ===== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 8px;
+        }
+
+        .team-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(139, 168, 154, 0.05);
+            border-radius: var(--radius);
+            border: 1px solid rgba(139, 168, 154, 0.1);
+        }
+
+        .team-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .team-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .team-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .team-status {
+            font-size: 0.65rem;
+            color: #5a7a6a;
+        }
+
+        /* ===== LEADERBOARD ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid rgba(139, 168, 154, 0.15);
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .leaderboard-table th {
+            background: rgba(139, 168, 154, 0.08);
+            padding: 10px 10px;
+            text-align: left;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #8ba89a;
+            border-bottom: 1px solid rgba(139, 168, 154, 0.15);
+        }
+
+        .leaderboard-table td {
+            padding: 10px 10px;
+            border-bottom: 1px solid rgba(139, 168, 154, 0.08);
+            color: #fff;
+        }
+
+        .leaderboard-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .leaderboard-table tr:hover td {
+            background: rgba(139, 168, 154, 0.05);
+        }
+
+        .rank-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .rank-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #ffffff; }
+        .rank-2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: #ffffff; }
+        .rank-3 { background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; }
+
+        .text-success { color: #22c55e; font-weight: 600; }
+        .text-danger { color: #ef4444; font-weight: 600; }
+        .text-purple { color: #8b5cf6; }
+        .text-accent { color: #f59e0b; }
+        .text-score { font-weight: 700; }
+
+        /* ===== FIXED BUTTONS ===== */
+        .fixed-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .fixed-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8df;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .fixed-btn:hover {
+            border-color: #f59e0b;
+            transform: scale(1.05);
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: #1a1a1a;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+
+        .form-input option {
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 18px;
+                border-radius: var(--radius-lg);
+            }
+
+            .fixed-buttons {
+                top: 12px;
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="fixed-buttons">
+        <button class="fixed-btn" id="soundToggle" title="Âm thanh">🔊</button>
+        <button class="fixed-btn" onclick="toggleModeSelection()">⚙️</button>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-badge">📺 Thi Đấu Kinh Tế</div>
+            <h1>ĐI LÊN TỪ HAI BÀN TAY TRẮNG</h1>
+            <p class="subtitle">From Scratch - RPG Tích lũy Tư bản 2000→2025</p>
+        </header>
+
+        <!-- ===== PLAYER PANEL ===== -->
+        <div id="playerPanel" class="player-panel">
+            <!-- Start -->
+            <div id="playerStart" class="start-screen">
+                <div class="start-logo">💰</div>
+                <h2 class="start-title">Năm 2000 - Khởi đầu</h2>
+                <p class="start-desc">
+                    Bạn có 10 triệu đồng và 26 năm (2000→2025) để xây dựng tư bản. 
+                    Mỗi quyết định sẽ ảnh hưởng đến tài chính, môi trường và xã hội.
+                </p>
+                <div class="input-group">
+                    <label>Tên Nhóm của bạn</label>
+                    <input type="text" id="playerTeamName" placeholder="Nhập tên nhóm...">
+                </div>
+                <button class="btn btn-primary" onclick="playerStartGame()">BẮT ĐẦU CHƠI</button>
+            </div>
+
+            <!-- Game -->
+            <div id="playerGame" style="display:none;">
+                <div class="stats-display">
+                    <div class="stat-item money">
+                        <div class="stat-item-header">
+                            <span class="stat-label">💰 VỐN</span>
+                            <span class="stat-value-text" id="playerMoney">10.000.000 đ</span>
+                        </div>
+                        <div class="stat-progress-track">
+                            <div class="stat-progress-fill" id="playerMoneyBar" style="width: 10%; background: linear-gradient(90deg, #fbbf24, #f59e0b)"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item env">
+                        <div class="stat-item-header">
+                            <span class="stat-label">🌱 MÔI TRƯỜNG</span>
+                            <span class="stat-value-text" id="playerEnv">50%</span>
+                        </div>
+                        <div class="stat-progress-track">
+                            <div class="stat-progress-fill" id="playerEnvBar" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item soc">
+                        <div class="stat-item-header">
+                            <span class="stat-label">⚖️ BẤT BÌNH ĐẲNG</span>
+                            <span class="stat-value-text" id="playerSoc">50%</span>
+                        </div>
+                        <div class="stat-progress-track">
+                            <div class="stat-progress-fill" id="playerSocBar" style="width: 50%; background: linear-gradient(90deg, #93c5fd, #60a5fa)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <span class="progress-label">NĂM <span id="playerYear">1</span>/20</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="playerProgress" style="width:5%"></div>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-header">
+                        <span class="scenario-year" id="playerScenarioYear">NĂM 1</span>
+                        <h3 class="scenario-title" id="playerScenarioTitle">Đang tải...</h3>
+                    </div>
+                    <p class="scenario-desc" id="playerScenarioDesc">Đang tải tình huống...</p>
+                    <div id="playerChainEffect"></div>
+                </div>
+
+                <div class="choices-grid" id="playerChoices"></div>
+            </div>
+
+            <!-- End -->
+            <div id="playerEnd" class="end-screen" style="display:none;">
+                <h2 class="end-title">KẾT QUẢ 20 NĂM</h2>
+                
+                <div class="end-card">
+                    <div class="end-team-name" id="playerFinalName">Nhóm</div>
+                    <div class="end-capital" id="playerFinalCapital">0 đ</div>
+                    <div class="end-change" id="playerCapitalChange">Thay đổi: 0 đ</div>
+                    <div class="end-rank normal" id="playerRankBadge">Xếp hạng</div>
+                </div>
+
+                <div class="history-section">
+                    <h4 class="history-title">📜 Lịch sử quyết định</h4>
+                    <div class="history-list" id="playerHistory"></div>
+                </div>
+
+                <div class="end-buttons">
+                    <button class="btn btn-primary" onclick="playerRestart()">↻ CHƠI LẠI</button>
+                    <button class="btn btn-secondary" onclick="backToModeSelect()">← Quay lại</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal-overlay" id="playerResult">
+        <div class="modal">
+            <div class="modal-icon neutral" id="resultIcon">💡</div>
+            <h3 class="modal-title">Kết quả quyết định</h3>
+            <p class="modal-choice-name" id="resultChoiceName">-</p>
+            <div class="modal-stats" id="resultStats"></div>
+            <button class="btn btn-primary btn-block" onclick="closeResultAndNext()">NĂM TIẾP THEO →</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== AUDIO =====
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playSound(type) {
+            if (!soundEnabled || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            switch(type) {
+                case 'click':
+                    osc.frequency.value = 500;
+                    osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.08);
+                    gain.gain.value = 0.15;
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.08);
+                    break;
+                case 'success':
+                    osc.frequency.value = 400;
+                    osc.frequency.exponentialRampToValueAtTime(700, audioCtx.currentTime + 0.15);
+                    gain.gain.value = 0.15;
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                    break;
+                case 'warning':
+                    osc.frequency.value = 200;
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.1);
+                    gain.gain.value = 0.15;
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                    break;
+            }
+        }
+
+        document.getElementById('soundToggle').addEventListener('click', function() {
+            soundEnabled = !soundEnabled;
+            this.textContent = soundEnabled ? '🔊' : '🔇';
+        });
+
+        // ===== GAME DATA =====
+        // ===== GAME DATA =====
+        const scenarios = [
+            {
+                id: 1,
+                title: "Năm 2000: Bình minh Thiên niên kỷ & Luật Doanh nghiệp mới",
+                description: "Luật Doanh nghiệp 2000 chính thức có hiệu lực, cởi trói cho kinh tế tư nhân. Bạn bước vào thị trường với 10 triệu đồng.",
+                choices: [
+                    { name: "Mở xưởng may gia công quy mô nhỏ", money: -5000000, envEffect: -2, socEffect: 2, effectText: "Bắt đầu tích lũy giá trị thặng dư từ lao động chân tay." },
+                    { name: "Vay ngân hàng, gom đất vùng ven", money: 15000000, envEffect: -5, socEffect: 5, effectText: "Sử dụng đòn bẩy tài chính để đầu cơ địa ốc.", chain: "bankruptcy" },
+                    { name: "Kinh doanh đại lý máy tính & Internet", money: -8000000, envEffect: 0, socEffect: -2, effectText: "Đón đầu làn sóng số hóa, tỷ suất lợi nhuận cao." },
+                    { name: "Làm tiểu thương buôn chuyến biên giới", money: 3000000, envEffect: -1, socEffect: 1, effectText: "Thu hồi vốn nhanh nhưng rủi ro pháp lý." }
+                ]
+            },
+            {
+                id: 2,
+                title: "Năm 2001: Bong bóng Dot-com toàn cầu sụp đổ",
+                description: "Thị trường công nghệ thế giới khủng hoảng. Làn sóng đổ vỡ trực tuyến khiến các nhà đầu tư hoang mang.",
+                choices: [
+                    { name: "Rút vốn khỏi mảng công nghệ, ôm tiền mặt", money: 5000000, envEffect: 0, socEffect: 0, effectText: "An toàn qua cơn bão nhưng bỏ lỡ hạ tầng số." },
+                    { name: "Ép lương nhân công xưởng may để bù lỗ", money: 8000000, envEffect: 0, socEffect: 10, effectText: "Tăng tỷ suất bóc lột để bảo vệ dòng vốn tư bản.", chain: "labor" },
+                    { name: "Bắt đáy các cổ phiếu công nghệ sơ khai", money: -10000000, envEffect: 0, socEffect: 3, effectText: "Mạo hiểm lớn, chấp nhận chôn vốn dài hạn." },
+                    { name: "Đổi tiền sang mua vàng tích trữ", money: -2000000, envEffect: 0, socEffect: -1, effectText: "Tư duy tiểu nông phòng thủ, tài sản dậm chân tại chỗ." }
+                ]
+            },
+            {
+                id: 3,
+                title: "Năm 2002: Đô thị hóa và Thu hồi đất nông nghiệp",
+                description: "Làn sóng quy hoạch khu công nghiệp bùng nổ. Nhiều quỹ đất nông nghiệp được chuyển đổi công năng.",
+                choices: [
+                    { name: "Đền bù giá rẻ để lấy đất lập xưởng", money: 20000000, envEffect: -8, socEffect: 15, effectText: "Địa tô chênh lệch chảy vào túi bạn, nông dân mất đất." },
+                    { name: "Xây khu nhà trọ bình dân cho công nhân", money: -12000000, envEffect: -4, socEffect: -10, effectText: "Thu lợi nhuận đều đặn từ việc tái tạo sức lao động." },
+                    { name: "Đầu tư hệ thống lọc nước thải cho xưởng", money: -15000000, envEffect: 10, socEffect: -4, effectText: "Bảo vệ môi trường nhưng hao tổn chi phí tư bản bất biến." },
+                    { name: "Mua lại tư liệu sản xuất cũ từ nước ngoài", money: -5000000, envEffect: -6, socEffect: 4, effectText: "Công nghệ lạc hậu, rủi ro ô nhiễm cao." }
+                ]
+            },
+            {
+                id: 4,
+                title: "Năm 2003: Đại dịch SARS và Đứt gãy chuỗi cung ứng",
+                description: "Dịch SARS bùng phát tại châu Á. Biên giới thắt chặt, việc giao thương hàng hóa gặp khó khăn.",
+                choices: [
+                    { name: "Tích trữ nguyên liệu, nâng giá thành phẩm", money: 15000000, envEffect: 0, socEffect: 12, effectText: "Đầu cơ trục lợi dựa trên sự khan hiếm của thị trường." },
+                    { name: "Tạm hoãn trả lương công nhân để giữ dòng tiền", money: 5000000, envEffect: 0, socEffect: 18, effectText: "Đẩy gánh nặng rủi ro thị trường sang giai cấp vô sản.", chain: "labor" },
+                    { name: "Chuyển hướng sang tiêu thụ thị trường nội địa", money: -3000000, envEffect: -1, socEffect: -2, effectText: "Chi phí phân phối tăng nhưng xây dựng được tệp khách nội." },
+                    { name: "Vay nóng tín dụng đen để duy trì bộ máy", money: 10000000, envEffect: 0, socEffect: 8, effectText: "Sống sót ngắn hạn, gánh nặng nợ vay gia tăng.", chain: "bankruptcy" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Năm 2004: Cơn sốt Bất động sản lần thứ nhất tăng nhiệt",
+                description: "Thị trường nhà đất Việt Nam chứng kiến cơn sốt giá đất nền kỷ lục tại các thành phố lớn.",
+                choices: [
+                    { name: "Phân lô bán nền, lướt sóng tốc độ cao", money: 40000000, envEffect: -12, socEffect: 14, effectText: "Thu về siêu lợi nhuận, đẩy giá nhà vượt tầm tay người nghèo." },
+                    { name: "Kiên định giữ dòng vốn cho sản xuất thực", money: -5000000, envEffect: -2, socEffect: -2, effectText: "Tăng trưởng chậm, bỏ lỡ cơ hội làm giàu nhanh từ bong bóng." },
+                    { name: "Liên kết ngân hàng ra gói vay mua nhà", money: 15000000, envEffect: 0, socEffect: 5, effectText: "Tư bản tài chính cấu kết tư bản bất động sản.", chain: "bankruptcy" },
+                    { name: "Bán hết đất đai, dồn lực mở rộng nhà máy", money: -20000000, envEffect: -10, socEffect: 10, effectText: "Mở rộng quy mô sản xuất, gia tăng số lượng lao động làm thuê." }
+                ]
+            },
+            {
+                id: 6,
+                title: "Năm 2005: Sự thâm nhập của các Tập đoàn Đa quốc gia",
+                description: "Các thương hiệu ngoại ồ ạt đổ bộ vào Việt Nam nhờ tiến trình mở cửa kinh tế chuẩn bị gia nhập WTO.",
+                choices: [
+                    { name: "Làm gia công độc quyền cho thương hiệu ngoại", money: 25000000, envEffect: -8, socEffect: 5, effectText: "Có dòng tiền ổn định nhưng bị phụ thuộc vào tư bản quốc tế." },
+                    { name: "Chấp nhận chi lớn để tự xây dựng thương hiệu nội", money: -25000000, envEffect: 2, socEffect: -5, effectText: "Cuộc chiến đốt tiền khốc liệt chống lại độc quyền ngoại." },
+                    { name: "Hạ giá thành bằng cách tăng giờ làm của thợ", money: 12000000, envEffect: 0, socEffect: 16, effectText: "Khai thác giá trị thặng dư tuyệt đối qua việc kéo dài ngày lao động.", chain: "labor" },
+                    { name: "Bán cổ phần chi phối, nhận tiền mặt", money: 35000000, envEffect: 0, socEffect: 8, effectText: "Tư bản nội địa bị thâu tóm bởi tư bản tài chính toàn cầu." }
+                ]
+            },
+            {
+                id: 7,
+                title: "Năm 2006: Chứng khoán bùng nổ & Cơn sốt IPO",
+                description: "Thị trường chứng khoán Việt Nam tăng trưởng phi mã. Trung tâm Giao dịch Chứng khoán nghẽn lệnh liên tục.",
+                choices: [
+                    { name: "Thành lập công ty đại chúng, niêm yết cổ phiếu", money: 50000000, envEffect: 0, socEffect: 4, effectText: "Xã hội hóa hóa vốn tư bản, tài sản tăng ròng trên giấy tờ." },
+                    { name: "Rút tiền từ sản xuất để đi 'chơi' chứng khoán", money: 30000000, envEffect: 0, socEffect: 8, effectText: "Tìm kiếm lợi nhuận trong lưu thông, rời xa sản xuất thực." },
+                    { name: "Sử dụng đòn bẩy Margin tối đa từ CTCK", money: 60000000, envEffect: 0, socEffect: 12, effectText: "Khế ước nợ nần phình to theo đà tăng của thị trường.", chain: "bankruptcy" },
+                    { name: "Đứng ngoài thị trường, chỉ quan sát", money: 0, envEffect: 0, socEffect: -2, effectText: "Bị chê là bảo thủ, tụt hậu so với cơn điên tài chính." }
+                ]
+            },
+            {
+                id: 8,
+                title: "Năm 2007: Việt Nam chính thức gia nhập WTO",
+                description: "Cánh cửa hội nhập mở toang. Thuế quan giảm sâu, hàng hóa nước ngoài tràn ngập thị trường nội địa.",
+                choices: [
+                    { name: "Chuyển hướng mạnh sang xuất khẩu nông sản", money: 35000000, envEffect: -15, socEffect: -4, effectText: "Khai thác tài nguyên thiên nhiên thô để đổi lấy ngoại tệ." },
+                    { name: "Cải tiến công nghệ, nâng cao năng suất", money: -30000000, envEffect: 4, socEffect: -8, effectText: "Tăng cấu tạo hữu cơ của tư bản (tăng máy móc, giảm người)." },
+                    { name: "Cạnh tranh bằng cách ép giá thu mua của nông dân", money: 18000000, envEffect: -2, socEffect: 14, effectText: "Chuyển giao áp lực cạnh tranh lên tầng lớp sản xuất nhỏ." },
+                    { name: "Mở chuỗi phân phối hàng nhập khẩu", money: 20000000, envEffect: -5, socEffect: 2, effectText: "Trở thành đại lý lưu thông cho tư bản nước ngoài." }
+                ]
+            },
+            {
+                id: 9,
+                title: "Năm 2008: Khủng hoảng Tài chính Toàn cầu sụp đổ",
+                description: "Bong bóng nợ dưới chuẩn Mỹ nổ tung, hệ thống tài chính thế giới đóng băng. Xuất khẩu đình trệ, lạm phát phi mã.",
+                type: "Khủng hoảng",
+                choices: [
+                    { name: "Sa thải nửa số nhân sự, đóng bớt nhà máy", money: 20000000, envEffect: 2, socEffect: 25, effectText: "Bảo toàn vốn bằng cách đẩy hàng loạt lao động vào thất nghiệp.", chain: "labor" },
+                    { name: "Cố gắng duy trì, chấp nhận lỗ nặng", money: -50000000, envEffect: 0, socEffect: -10, effectText: "Sức chịu đựng của dòng vốn bị thử thách giới hạn." },
+                    { name: "Bán tháo tài sản, gom tiền mặt trú ẩn", money: -10000000, envEffect: 0, socEffect: 5, effectText: "Tiền mặt trở thành vua trong thời kỳ suy thoái." },
+                    { name: "Vay nợ để gồng lỗ sản xuất", money: 30000000, envEffect: -4, socEffect: 12, effectText: "Rơi vào bẫy lãi suất thả nổi tăng phi mã.", chain: "bankruptcy" }
+                ],
+                crisis: { normal: 0.4, hasDebt: 0.9, hasInvested: 0.7 }
+            },
+            {
+                id: 10,
+                title: "Năm 2009: Gói kích cầu 4% của Chính phủ",
+                description: "Nhà nước tung gói hỗ trợ bù lãi suất nhằm ngăn chặn đà suy thoái kinh tế.",
+                choices: [
+                    { name: "Vay vốn ưu đãi để đảo nợ cũ", money: 25000000, envEffect: 0, socEffect: 2, effectText: "Dùng tiền cứu trợ để hoãn binh các khoản nợ." },
+                    { name: "Đầu cơ dòng vốn kích cầu vào vàng và đô-la", money: 35000000, envEffect: -5, socEffect: 12, effectText: "Dòng tiền không vào sản xuất mà tạo bong bóng đầu cơ mới." },
+                    { name: "Đầu tư nâng cấp nhà xưởng theo gói hỗ trợ", money: -15000000, envEffect: -5, socEffect: -4, effectText: "Tăng cường năng lực sản xuất thực tế." },
+                    { name: "Từ chối vay nợ, thu hẹp mô hình", money: 0, envEffect: 0, socEffect: 0, effectText: "Chấp nhận đứng ngoài cuộc chơi tiền rẻ." }
+                ]
+            },
+            {
+                id: 11,
+                title: "Năm 2010: Làn sóng Đình công và Bão giá",
+                description: "Lạm phát sau kích cầu khiến vật giá leo thang. Đồng lương công nhân không đủ sống dẫn đến làn sóng bãi công.",
+                choices: [
+                    { name: "Chấp nhận tăng lương 25% cho công nhân", money: -30000000, envEffect: 0, socEffect: -20, effectText: "Khấu trừ vào lợi nhuận để xoa dịu mâu thuẫn giai cấp." },
+                    { name: "Kêu gọi chính quyền can thiệp, sa thải kẻ cầm đầu", money: 10000000, envEffect: 0, socEffect: 25, effectText: "Sử dụng quyền lực tư bản để trấn áp quyền lợi lao động.", chain: "labor" },
+                    { name: "Chuyển nhà máy về vùng nông thôn xa xôi", money: -15000000, envEffect: -6, socEffect: -5, effectText: "Tìm kiếm nguồn lao động rẻ mạt hơn để duy trì thặng dư." },
+                    { name: "Cắt giảm các bữa ăn và phúc lợi của thợ", money: 12000000, envEffect: 0, socEffect: 20, effectText: "Gia tăng áp bức, tích tụ thêm mâu thuẫn âm ỉ.", chain: "labor" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Năm 2011: Siết chặt tiền tệ & Bất động sản đóng băng",
+                description: "Để kiềm chế lạm phát hai con số, ngân hàng nhà nước thắt chặt tín dụng. Thị trường địa ốc mất thanh khoản.",
+                type: "Khủng hoảng",
+                choices: [
+                    { name: "Bán tháo toàn bộ bất động sản cắt lỗ", money: -40000000, envEffect: 2, socEffect: 5, effectText: "Chấp nhận thương đau để giải phóng dòng vốn chôn chân." },
+                    { name: "Ôm nợ bất động sản, hy vọng đảo nợ thành công", money: -20000000, envEffect: 0, socEffect: 12, effectText: "Kéo dài thời gian, đối mặt với rủi ro vỡ nợ dây chuyền.", chain: "bankruptcy" },
+                    { name: "Gom tiền mặt đi thu mua bất động sản ngộp giá rẻ", money: -60000000, envEffect: -5, socEffect: 6, effectText: "Tập trung tích tụ tư bản khi các con nợ khác phá sản." },
+                    { name: "Đóng cửa mảng đầu tư phụ, tập trung cốt lõi", money: 15000000, envEffect: 0, socEffect: -2, effectText: "Co cụm phòng thủ chờ chu kỳ đóng băng đi qua." }
+                ],
+                crisis: { normal: 0.5, hasDebt: 0.9, hasInvested: 0.7 }
+            },
+            {
+                id: 13,
+                title: "Năm 2012: Đại phẫu hệ thống Ngân hàng & Tái cơ cấu",
+                description: "Hàng loạt ngân hàng yếu kém bị bắt buộc tái cơ cấu. Nợ xấu toàn hệ thống chạm mốc báo động.",
+                choices: [
+                    { name: "Tranh thủ mua lại các công ty con bị phá sản", money: -30000000, envEffect: -2, socEffect: 8, effectText: "M&A (Mua bán sáp nhập) để bành trướng quy mô tập đoàn." },
+                    { name: "Chuyển tài sản thành tiền gửi tại ngân hàng lớn", money: 10000000, envEffect: 0, socEffect: -2, effectText: "Lợi dụng lãi suất huy động cao kỷ lục để ăn chênh lệch." },
+                    { name: "Khất nợ đối tác, kéo dài thời gian thanh toán", money: 15000000, envEffect: 0, socEffect: 10, effectText: "Chiếm dụng vốn lẫn nhau trong chuỗi cung ứng đóng băng." },
+                    { name: "Cắt giảm triệt để chi phí hành chính, tiếp khách", money: 5000000, envEffect: 1, socEffect: 0, effectText: "Thắt lưng buộc bụng đi qua thời kỳ dòng tiền nghẽn." }
+                ]
+            },
+            {
+                id: 14,
+                title: "Năm 2013: Kỷ nguyên Internet Di động (3G) bùng nổ",
+                description: "Mạng 3G phủ sóng rộng rãi, smartphone giá rẻ tràn ngập thị trường. Người tiêu dùng dịch chuyển lên không gian số.",
+                choices: [
+                    { name: "Đầu tư xây dựng nền tảng bán hàng trực tuyến", money: -20000000, envEffect: 4, socEffect: -5, effectText: "Số hóa quy trình lưu thông, giảm chi phí mặt bằng vật lý." },
+                    { name: "Đổ tiền chạy quảng cáo Facebook, Google", money: -15000000, envEffect: 0, socEffect: 4, effectText: "Nộp tô kỹ thuật số cho các tập đoàn công nghệ xuyên quốc gia." },
+                    { name: "Giữ nguyên mô hình cửa hàng truyền thống", money: 5000000, envEffect: -2, socEffect: 0, effectText: "Tiết kiệm chi phí công nghệ nhưng mất dần thị phần trẻ." },
+                    { name: "Kinh doanh thiết bị điện tử, phụ kiện giá rẻ", money: 25000000, envEffect: -12, socEffect: 5, effectText: "Lợi nhuận cao nhưng tạo ra núi rác thải công nghệ." }
+                ]
+            },
+            {
+                id: 15,
+                title: "Năm 2014: Sự trỗi dậy của các Sàn Thương mại Điện tử",
+                description: "Các sàn TMĐT thế hệ đầu bắt đầu cuộc chiến 'đốt tiền' giành thị phần và thói quen mua sắm.",
+                choices: [
+                    { name: "Đưa sản phẩm lên sàn, chấp nhận chiết khấu cao", money: 20000000, envEffect: -8, socEffect: 3, effectText: "Bùng nổ doanh số, đi kèm ô nhiễm bao bì nhựa đóng gói." },
+                    { name: "Đầu tư vào đội ngũ giao vận (Logistics) riêng", money: -35000000, envEffect: -15, socEffect: -4, effectText: "Xây dựng mạch máu lưu thông cho riêng mình." },
+                    { name: "Trở thành nguồn cung cấp hàng sỉ cho các chủ shop", money: 15000000, envEffect: -4, socEffect: 2, effectText: "Đứng sau hậu trường hưởng lợi an toàn." },
+                    { name: "Tẩy chay bán hàng online vì sợ phá giá", money: -2000000, envEffect: 0, socEffect: 0, effectText: "Bị làn sóng thương mại hiện đại gạt ra bên lề." }
+                ]
+            },
+            {
+                id: 16,
+                title: "Năm 2015: Cộng đồng Kinh tế ASEAN (AEC) & Hiệp định Thương mại",
+                description: "Thành lập AEC mang đến cơ hội tự do dịch chuyển hàng hóa và lao động lành nghề trong khu vực.",
+                choices: [
+                    { name: "Thuê nhân sự quản lý cấp cao từ Thái Lan/Singapore", money: -30000000, envEffect: 0, socEffect: 8, effectText: "Tăng khoảng cách thu nhập, ưu ái chất xám ngoại." },
+                    { name: "Mở rộng kênh xuất khẩu sang các nước lân cận", money: 40000000, envEffect: -10, socEffect: -5, effectText: "Mở rộng thị trường tiêu thụ thặng dư ra ngoài biên giới." },
+                    { name: "Cắt giảm lao động phổ thông trong nước", money: 15000000, envEffect: 0, socEffect: 18, effectText: "Thay thế nhân công nội địa bằng hàng nhập khẩu giá rẻ.", chain: "labor" },
+                    { name: "Liên kết các doanh nghiệp nội để phòng thủ", money: -10000000, envEffect: 1, socEffect: -2, effectText: "Liên minh tư bản nhỏ chống chọi dòng thác hội nhập." }
+                ]
+            },
+            {
+                id: 17,
+                title: "Năm 2016: Sự cố Môi trường biển Formosa",
+                description: "Sự cố xả thải công nghiệp gây chấn động dư luận, dấy lên làn sóng nhận thức mạnh mẽ về môi trường.",
+                choices: [
+                    { name: "Chi tiền làm chiến dịch truyền thông 'Tẩy xanh'", money: -8000000, envEffect: -5, socEffect: 12, effectText: "Xoa dịu dư luận bằng hình ảnh giả tạo, bản chất không đổi." },
+                    { name: "Đầu tư nâng cấp triệt để hệ thống xử lý chất thải", money: -40000000, envEffect: 25, socEffect: -10, effectText: "Chấp nhận giảm tỷ suất lợi nhuận vì trách nhiệm sinh thái." },
+                    { name: "Bao che sai phạm, hối lộ thanh tra môi trường", money: 30000000, envEffect: -25, socEffect: 15, effectText: "Dùng tiền lũng đoạn giám sát pháp lý, tối đa hóa lợi nhuận." },
+                    { name: "Chuyển các mảng độc hại sang thuê ngoài gia công", money: 10000000, envEffect: -10, socEffect: 5, effectText: "Xuất khẩu ô nhiễm sang các đơn vị nhỏ yếu thế hơn." }
+                ]
+            },
+            {
+                id: 18,
+                title: "Năm 2017: Bitcoin đạt đỉnh lịch sử lần đầu tiên",
+                description: "Cơn sốt tiền mã hóa càn quét thế giới. Dòng tiền đầu cơ tìm kiếm lợi nhuận siêu ngạch từ tài sản ảo.",
+                choices: [
+                    { name: "Trích 30% quỹ tiền mặt đầu tư Bitcoin", money: 50000000, envEffect: -8, socEffect: 6, effectText: "Trúng đậm sóng đầu cơ tài sản phi tập trung." },
+                    { name: "Xây dựng trang trại 'đào' coin quy mô lớn", money: -30000000, envEffect: -20, socEffect: 4, effectText: "Tiêu thụ lượng điện khổng lồ, gia tăng khí thải carbon." },
+                    { name: "Kinh doanh dịch vụ ăn theo, môi giới sàn coin", money: 20000000, envEffect: 0, socEffect: 8, effectText: "Ăn phế hoa hồng dựa trên lòng tham của đám đông." },
+                    { name: "Bỏ qua, tập trung kinh doanh sản xuất", money: 0, envEffect: 0, socEffect: -4, effectText: "Tránh được rủi ro bong bóng nhưng tài sản đứng im." }
+                ]
+            },
+            {
+                id: 19,
+                title: "Năm 2018: Chiến tranh Thương mại Mỹ - Trung bùng nổ",
+                description: "Thuế quan leo thang giữa hai siêu cường kinh tế tạo ra làn sóng dịch chuyển chuỗi cung ứng khỏi Trung Quốc.",
+                choices: [
+                    { name: "Đầu tư gom đất khu công nghiệp đón dòng vốn FDI", money: 60000000, envEffect: -18, socEffect: 10, effectText: "Hưởng lợi lớn từ làn sóng dịch chuyển công xưởng thế giới." },
+                    { name: "Làm trung gian 'rửa xuất xứ' hàng Trung Quốc sang Mỹ", money: 80000000, envEffect: -10, socEffect: 20, effectText: "Siêu lợi nhuận ngắn hạn đi kèm rủi ro cấm vận pháp lý nặng nề." },
+                    { name: "Nâng cấp tiêu chuẩn sản xuất để tự xuất khẩu sang Mỹ", money: -30000000, envEffect: 2, socEffect: -4, effectText: "Chi phí kiểm định cao nhưng mở ra con đường chính ngạch." },
+                    { name: "Duy trì sản xuất thông thường", money: 5000000, envEffect: 0, socEffect: 0, effectText: "An toàn bên lề cuộc chiến thương mại toàn cầu." }
+                ]
+            },
+            {
+                id: 20,
+                title: "Năm 2019: Cuộc cách mạng Chuyển đổi số & Định hình thế hệ Z",
+                description: "Lực lượng lao động trẻ Gen Z gia nhập thị trường với yêu cầu cao về văn hóa doanh nghiệp và sự tự do.",
+                choices: [
+                    { name: "Áp dụng mô hình quản trị số 4.0 nghiêm ngặt", money: 25000000, envEffect: 2, socEffect: 12, effectText: "Tối ưu hóa năng suất nhờ AI, gia tăng sự tha hóa của lao động." },
+                    { name: "Nới lỏng giờ làm, tăng không gian sáng tạo", money: -15000000, envEffect: 0, socEffect: -10, effectText: "Cải thiện môi trường làm việc, thu hút nhân tài trẻ." },
+                    { name: "Giữ nguyên cơ chế kỷ luật cũ (phạt tiền, bấm vân tay)", money: 10000000, envEffect: 0, socEffect: 18, effectText: "Giữ vững kỷ cương nhưng tỷ lệ nghỉ việc tăng vọt.", chain: "labor" },
+                    { name: "Đẩy mạnh làm hình ảnh truyền thông trên Tiktok/Video ngắn", money: -10000000, envEffect: 0, socEffect: 2, effectText: "Đốt tiền tiếp thị để thu hút người tiêu dùng thế hệ mới." }
+                ]
+            },
+            {
+                id: 21,
+                title: "Năm 2020: Đại dịch COVID-19 bùng phát & Giãn cách xã hội",
+                description: "Virus Corona làm tê liệt toàn cầu. Các lệnh phong tỏa, đóng cửa biên giới được thiết lập khẩn cấp.",
+                type: "Khủng hoảng",
+                choices: [
+                    { name: "Chuyển đổi 100% sang làm việc từ xa, cắt 30% lương", money: 15000000, envEffect: 12, socEffect: 10, effectText: "Duy trì bộ máy trực tuyến, giảm chi phí vận hành xưởng.", chain: "labor" },
+                    { name: "Cải tiến dây chuyền sản xuất khẩu trang, đồ bảo hộ", money: 60000000, envEffect: -10, socEffect: -8, effectText: "Nắm bắt thời cơ vàng từ cuộc khủng hoảng y tế toàn cầu." },
+                    { name: "Đóng cửa tạm thời, cho toàn bộ nhân viên nghỉ không lương", money: -10000000, envEffect: 5, socEffect: 22, effectText: "Đóng băng hoạt động, đẩy rủi ro sinh tồn cho người lao động." },
+                    { name: "Vay nợ khẩn cấp để trả lương giữ chân nhân sự", money: -25000000, envEffect: 0, socEffect: -15, effectText: "Hành động nhân văn nhưng làm cạn kiệt nguồn tư bản lưu động.", chain: "bankruptcy" }
+                ],
+                crisis: { normal: 0.3, hasDebt: 0.8, hasInvested: 0.5 }
+            },
+            {
+                id: 22,
+                title: "Năm 2021: Bong bóng Tiền rẻ & Cơn sốt Đất nền hậu giãn cách",
+                description: "Lãi suất ngân hàng giảm sâu kỷ lục nhằm cứu nền kinh tế. Dòng tiền nhàn rỗi tạo nên cơn sốt đất điên cuồng khắp nơi.",
+                choices: [
+                    { name: "Vay đòn bẩy lớn, gom đất nền phân lô khắp các tỉnh", money: 80000000, envEffect: -20, socEffect: 15, effectText: "Tài sản phình to chóng mặt nhờ làn sóng đầu cơ thổi giá.", chain: "bankruptcy" },
+                    { name: "Giữ dòng vốn trong mảng sản xuất cốt lõi", money: -10000000, envEffect: -2, socEffect: -4, effectText: "Bị coi là lỗi thời khi lợi nhuận sản xuất thua xa đầu cơ đất." },
+                    { name: "Phát hành trái phiếu doanh nghiệp lãi suất cao", money: 50000000, envEffect: 0, socEffect: 12, effectText: "Huy động vốn từ dòng tiền xã hội, gia tăng nghĩa vụ nợ.", chain: "bankruptcy" },
+                    { name: "Bán bớt các tài sản cố định lấy tiền mặt phòng thủ", money: 20000000, envEffect: 0, socEffect: -2, effectText: "Chuẩn bị thanh khoản cho chu kỳ thắt chặt tiếp theo." }
+                ]
+            },
+            {
+                id: 23,
+                title: "Năm 2022: Xung đột Nga - Ukraine & Thắt chặt định lượng",
+                description: "Địa chính trị căng thẳng làm giá dầu, giá năng lượng leo thang. Cục Dự trữ Liên bang Mỹ (Fed) tăng lãi suất thần tốc.",
+                type: "Khủng hoảng",
+                choices: [
+                    { name: "Cắt lỗ ngay lập tức các danh mục đầu cơ rủi ro", money: -30000000, envEffect: 2, socEffect: 4, effectText: "Thu hồi tiền mặt chấp nhận thương đau trước làn sóng hút tiền." },
+                    { name: "Gánh chịu chi phí vận chuyển, logistics tăng vọt", money: -50000000, envEffect: -6, socEffect: 6, effectText: "Biên lợi nhuận bị bóp nghẹt bởi lạm phát chi phí đẩy." },
+                    { name: "Đình hoãn trả nợ trái phiếu đến hạn", money: 20000000, envEffect: 0, socEffect: 18, effectText: "Khủng hoảng niềm tin tài chính, đối mặt rủi ro pháp lý.", chain: "bankruptcy" },
+                    { name: "Cắt giảm nhân sự để bù đắp chi phí năng lượng", money: 15000000, envEffect: 0, socEffect: 22, effectText: "Lao động một lần nữa gánh chịu hậu quả của khủng hoảng.", chain: "labor" }
+                ],
+                crisis: { normal: 0.6, hasDebt: 0.95, hasInvested: 0.8 }
+            },
+            {
+                id: 24,
+                title: "Năm 2023: Khủng hoảng Trái phiếu & Thanh lọc Địa ốc",
+                description: "Hàng loạt tập đoàn bất động sản lớn tại Việt Nam rơi vào cảnh kiệt quệ dòng tiền, mất khả năng thanh toán trái phiếu.",
+                choices: [
+                    { name: "Thâu tóm lại các dự án ngộp của đối thủ với giá rẻ", money: -50000000, envEffect: -5, socEffect: 6, effectText: "Quá trình tập trung tư bản diễn ra mạnh mẽ trong khủng hoảng." },
+                    { name: "Chấp nhận bán rẻ tài sản cốt lõi để trả nợ ngân hàng", money: -40000000, envEffect: 4, socEffect: 4, effectText: "Sống sót qua làn sóng siết nợ nhưng quy mô bị thu hẹp." },
+                    { name: "Đóng băng mọi hoạt động đầu tư, sa thải nhân sự hàng loạt", money: 25000000, envEffect: 5, socEffect: 25, effectText: "Chuyển trạng thái sang ngủ đông, cắt giảm chi phí tối đa.", chain: "labor" },
+                    { name: "Chuyển dịch dòng vốn sang kinh doanh năng lượng tái tạo", money: -30000000, envEffect: 20, socEffect: -4, effectText: "Đón đầu xu hướng dòng vốn xanh toàn cầu." }
+                ]
+            },
+            {
+                id: 25,
+                title: "Năm 2024: Kỷ nguyên Trí tuệ Nhân tạo (AI) bùng nổ toàn diện",
+                description: "ChatGPT và các mô hình AI tạo sinh đạt đến độ chín muồi, đe dọa thay thế hàng loạt lao động văn phòng.",
+                choices: [
+                    { name: "Sa thải 40% nhân sự văn phòng, thay thế bằng AI", money: 40000000, envEffect: 4, socEffect: 25, effectText: "Tăng mạnh năng suất, đẩy lao động trí thức vào thế yếu." },
+                    { name: "Tổ chức đào tạo AI cho nhân sự hiện tại, giữ nguyên lương", money: -20000000, envEffect: 2, socEffect: -12, effectText: "Chia sẻ lợi ích công nghệ với người lao động." },
+                    { name: "Đầu tư vào các dự án khởi nghiệp phát triển AI nội địa", money: -35000000, envEffect: 0, socEffect: 5, effectText: "Đánh cược vào làn sóng công nghệ mới của tương lai." },
+                    { name: "Bỏ qua xu hướng AI vì lo ngại bảo mật dữ liệu", money: 0, envEffect: 0, socEffect: 2, effectText: "An toàn nhưng có nguy cơ bị đối thủ bỏ xa về hiệu suất." }
+                ]
+            },
+            {
+                id: 26,
+                title: "Năm 2025: Net Zero & Thuế Carbon xuyên biên giới",
+                description: "Châu Âu áp dụng triệt để Thuế Carbon (CBAM). Hàng hóa xuất khẩu không đạt chuẩn xanh sẽ bị phạt thuế rất nặng.",
+                choices: [
+                    { name: "Chấp nhận chi lớn để đạt chứng chỉ Net Zero", money: -50000000, envEffect: 30, socEffect: -8, effectText: "Xanh hóa chuỗi sản xuất, bảo đảm tấm vé xuất khẩu dài hạn." },
+                    { name: "Rút khỏi thị trường phương Tây, quay về bán nội địa", money: -15000000, envEffect: -5, socEffect: -2, effectText: "Né tránh hàng rào xanh nhưng thu hẹp đáng kể doanh thu." },
+                    { name: "Mua chứng chỉ carbon bù đắp trên giấy tờ", money: -10000000, envEffect: -5, socEffect: 5, effectText: "Hình thức hóa quy định sinh thái để duy trì sản xuất bẩn." },
+                    { name: "Đóng cửa mảng sản xuất, chuyển hẳn sang tài chính", money: 20000000, envEffect: 5, socEffect: 10, effectText: "Rời bỏ hoàn toàn nền kinh tế thực sang tư bản cho vay." }
+                ]
+            }
+        ];
+
+        const chainWarnings = {
+            bankruptcy: {
+                years: [4, 6, 7, 9, 11, 12, 21, 22, 23],
+                text: "⚠️ CẢNH BÁO: Áp lực nợ nần từ các năm trước đang bóp nghẹt thanh khoản của bạn trong giai đoạn này!",
+                mult: 0.5
+            },
+            labor: {
+                years: [2, 4, 10, 11, 16, 21, 23, 25],
+                text: "⚠️ CẢNH BÁO: Việc bóc lột hoặc sa thải vô tội vạ trước đây khiến nhân sự đình công, năng suất sụt giảm!",
+                mult: 0.6
+            }
+        };
+
+        // ===== GAME STATE =====
+        let game = {
+            teamName: "",
+            year: 1,
+            capital: 10000000,
+            environment: 50,
+            social: 50,
+            choices: [],
+            locked: [],
+            hasDebt: false,
+            hasInvested: false,
+            hasExploitedLabor: false,
+            startCapital: 10000000
+        };
+
+        // ===== MODE SWITCH =====
+        function showPlayerPanel() {
+            playSound('click');
+            document.getElementById('playerPanel').classList.add('active');
+            document.getElementById('playerStart').style.display = 'block';
+            document.getElementById('playerGame').style.display = 'none';
+            document.getElementById('playerEnd').style.display = 'none';
+            showFixedButtons();
+        }
+
+        function hideFixedButtons() {
+            document.querySelector('.fixed-buttons').style.display = 'none';
+        }
+
+        function showFixedButtons() {
+            document.querySelector('.fixed-buttons').style.display = 'flex';
+        }
+
+        function backToModeSelect() {
+            showPlayerPanel();
+        }
+
+        // ===== PLAYER FUNCTIONS =====
+        function playerStartGame() {
+            const name = document.getElementById('playerTeamName').value.trim();
+            if (!name) { alert("Nhập tên nhóm!"); return; }
+
+            initAudio();
+            playSound('click');
+            startPlayerGame(name);
+        }
+
+        function startPlayerGame(name) {
+            game = {
+                teamName: name, year: 1, capital: 10000000,
+                environment: 50, social: 50, choices: [], locked: [],
+                hasDebt: false, hasInvested: false, hasExploitedLabor: false,
+                startCapital: 10000000
+            };
+
+            document.getElementById('playerStart').style.display = 'none';
+            document.getElementById('playerGame').style.display = 'block';
+            document.getElementById('playerEnd').style.display = 'none';
+            hideFixedButtons();
+            renderScenario();
+        }
+
+        function backToPlayerStart() {
+            playSound('click');
+            document.getElementById('playerStart').style.display = 'block';
+        }
+
+        function updateStats() {
+            document.getElementById('playerMoney').textContent = formatMoney(game.capital);
+            document.getElementById('playerEnv').textContent = game.environment + '%';
+            document.getElementById('playerSoc').textContent = game.social + '%';
+            
+            // Update progress bars
+            document.getElementById('playerYear').textContent = game.year;
+            document.getElementById('playerProgress').style.width = `${(game.year / 26) * 100}%`;
+            
+            // Money bar (normalized to max 500M)
+            const moneyPercent = Math.min(100, (game.capital / 50000000) * 100);
+            document.getElementById('playerMoneyBar').style.width = moneyPercent + '%';
+            
+            // Environment bar
+            document.getElementById('playerEnvBar').style.width = game.environment + '%';
+            
+            // Social bar (displayed as-is, 0-100%)
+            document.getElementById('playerSocBar').style.width = game.social + '%';
+        }
+
+        function renderScenario() {
+            const sc = scenarios[game.year - 1];
+            
+            document.getElementById('playerScenarioYear').textContent = `NĂM ${game.year}`;
+            document.getElementById('playerScenarioTitle').textContent = sc.title;
+            document.getElementById('playerScenarioDesc').textContent = sc.description;
+            updateStats();
+
+            // Chain warnings
+            const warnings = [];
+            if (game.hasDebt && chainWarnings.bankruptcy.years.includes(game.year)) {
+                warnings.push(chainWarnings.bankruptcy.text);
+            }
+            if (game.hasExploitedLabor && chainWarnings.labor.years.includes(game.year)) {
+                warnings.push(chainWarnings.labor.text);
+            }
+            
+            const chainContainer = document.getElementById('playerChainEffect');
+            chainContainer.innerHTML = warnings.map(w => `<div class="chain-warning">${w}</div>`).join('');
+
+            // Apply crisis effects
+            let choices = [...sc.choices];
+            if (sc.crisis) {
+                let mult = sc.crisis.normal;
+                if (game.hasDebt) mult = sc.crisis.hasDebt;
+                if (game.hasInvested) mult = Math.max(mult, sc.crisis.hasInvested);
+                choices = choices.map(c => ({...c, money: Math.floor(c.money * mult)}));
+            }
+
+            // Apply chain effects
+            if (game.hasDebt && chainWarnings.bankruptcy.years.includes(game.year)) {
+                choices = choices.map(c => ({...c, money: Math.floor(c.money * chainWarnings.bankruptcy.mult)}));
+            }
+            if (game.hasExploitedLabor && chainWarnings.labor.years.includes(game.year)) {
+                choices = choices.map(c => ({...c, money: Math.floor(c.money * chainWarnings.labor.mult)}));
+            }
+
+            // Render choices
+            const container = document.getElementById('playerChoices');
+            container.innerHTML = '';
+            choices.forEach((choice, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.disabled = game.locked.includes(i);
+                btn.innerHTML = `<span class="choice-name">${choice.name}</span><span class="choice-desc">${choice.effectText}</span>`;
+                btn.onclick = () => makeChoice(i, choice);
+                container.appendChild(btn);
+            });
+        }
+
+        function makeChoice(index, choice) {
+            playSound('click');
+            game.locked.push(index);
+
+            const moneyChange = choice.money;
+            const envChange = choice.envEffect;
+            const socChange = choice.socEffect;
+
+            game.capital += moneyChange;
+            game.environment = Math.max(0, Math.min(100, game.environment + envChange));
+            game.social = Math.max(0, Math.min(100, game.social + socChange));
+
+            if (choice.chain === 'bankruptcy') game.hasDebt = true;
+            if (choice.chain === 'labor') game.hasExploitedLabor = true;
+            if (choice.money > 20000000) game.hasInvested = true;
+
+            game.choices.push({
+                year: game.year,
+                name: choice.name,
+                money: choice.money,
+                envEffect: choice.envEffect,
+                socEffect: choice.socEffect
+            });
+
+            if (choice.money > 30000000) playSound('success');
+            else if (choice.money < -20000000) playSound('warning');
+
+            // Show modal
+            const iconEl = document.getElementById('resultIcon');
+            iconEl.textContent = choice.money > 30000000 ? '🎉' : choice.money > 0 ? '👍' : choice.money < -20000000 ? '⚠️' : '💡';
+            iconEl.className = `modal-icon ${choice.money > 0 ? 'positive' : choice.money < 0 ? 'negative' : 'neutral'}`;
+            
+            document.getElementById('resultChoiceName').textContent = choice.name;
+            
+            let statsHtml = '';
+            
+            // Money
+            const moneyClass = moneyChange >= 0 ? 'positive' : 'negative';
+            const moneyIcon = moneyChange >= 0 ? '💰' : '💸';
+            statsHtml += `<div class="modal-stat ${moneyClass}"><div class="modal-stat-icon">${moneyIcon}</div><div class="modal-stat-label">Tài chính</div><div class="modal-stat-value">${moneyChange >= 0 ? '+' : ''}${formatMoney(moneyChange)}</div></div>`;
+            
+            // Environment
+            const envClass = envChange > 0 ? 'positive' : envChange < 0 ? 'negative' : 'neutral';
+            const envIcon = envChange > 0 ? '🌱' : envChange < 0 ? '🔥' : '➖';
+            statsHtml += `<div class="modal-stat ${envClass}"><div class="modal-stat-icon">${envIcon}</div><div class="modal-stat-label">Môi trường</div><div class="modal-stat-value">${envChange > 0 ? '+' : ''}${envChange}%</div></div>`;
+            
+            // Social
+            const socClass = socChange > 0 ? 'negative' : socChange < 0 ? 'positive' : 'neutral';
+            const socIcon = socChange > 0 ? '📈' : socChange < 0 ? '📉' : '➖';
+            statsHtml += `<div class="modal-stat ${socClass}"><div class="modal-stat-icon">${socIcon}</div><div class="modal-stat-label">Bất bình đẳng</div><div class="modal-stat-value">${socChange > 0 ? '+' : ''}${socChange}%</div></div>`;
+            
+            document.getElementById('resultStats').innerHTML = statsHtml;
+            document.getElementById('playerResult').classList.add('active');
+        }
+
+        function closeResultAndNext() {
+            playSound('click');
+            document.getElementById('playerResult').classList.remove('active');
+            game.year++;
+
+            if (game.year > 26) {
+                playerEndGame();
+            } else {
+                game.locked = [];
+                renderScenario();
+            }
+        }
+
+        function playerEndGame() {
+            document.getElementById('playerGame').style.display = 'none';
+            document.getElementById('playerEnd').style.display = 'block';
+
+            document.getElementById('playerFinalName').textContent = game.teamName;
+            document.getElementById('playerFinalCapital').textContent = formatMoney(game.capital);
+            
+            const change = game.capital - game.startCapital;
+            const percent = ((change / game.startCapital) * 100).toFixed(1);
+            document.getElementById('playerCapitalChange').textContent = change >= 0 
+                ? `Tăng ${formatMoney(change)} (+${percent}%)` 
+                : `Giảm ${formatMoney(Math.abs(change))} (${percent}%)`;
+
+            const capitalScore = Math.min(100, (game.capital / 5000000) * 100);
+            const envScore = game.environment;
+            const socScore = 100 - game.social;
+            const score = Math.max(0, Math.min(100, Math.round(capitalScore * 0.5 + envScore * 0.25 + socScore * 0.25)));
+
+            const rank = score >= 80 ? { title: 'ĐẾ CHẾ TƯ BẢN BỀN VỮNG', class: 'emperor' }
+                : score >= 60 ? { title: 'NHÀ ĐẦU TƯ THÔNG MINH', class: 'success' }
+                : score >= 40 ? { title: 'NGƯỜI CHƠI', class: 'normal' }
+                : { title: 'CẦN CẢI THIỆN', class: 'fail' };
+            
+            const rankBadge = document.getElementById('playerRankBadge');
+            rankBadge.textContent = `${rank.title} (${score} điểm)`;
+            rankBadge.className = `end-rank ${rank.class}`;
+
+            const historyList = document.getElementById('playerHistory');
+            historyList.innerHTML = '';
+            game.choices.forEach(c => {
+                historyList.innerHTML += `
+                    <div class="history-item">
+                        <span class="history-year">Năm ${c.year}</span>
+                        <span class="history-choice">${c.name}</span>
+                        <span class="history-money ${c.money >= 0 ? 'positive' : 'negative'}">${c.money >= 0 ? '+' : ''}${formatMoney(c.money)}</span>
+                    </div>
+                `;
+            });
+        }
+
+        function playerRestart() {
+            playSound('click');
+            document.getElementById('playerEnd').style.display = 'none';
+            document.getElementById('playerStart').style.display = 'block';
+            document.getElementById('playerTeamName').value = '';
+        }
+
+        // ===== UTILITIES =====
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('vi-VN').format(amount) + ' đ';
+        }
+
+        document.getElementById('playerTeamName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') playerStartGame();
+        });
+
+        window.onload = function() {
+            showPlayerPanel();
+            showFixedButtons();
+        };
+    </script>
+</body>
+</html>
